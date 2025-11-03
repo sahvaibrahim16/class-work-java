@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Grocery Store Calculator</title>
+</head>
+<body>
+  <h1>Grocery Store Calculator</h1>
+  <div id="output"></div>
+
+  <script>
+    const output = document.getElementById("output");
+    let purchaseCount = 0;
+
+    while (purchaseCount < 5) {
+      let productCode = prompt("Enter product code (1 - Apple, 2 - Banana, 3 - Mango):");
+      let quantity = prompt("Enter quantity:");
+
+      productCode = parseInt(productCode);
+      quantity = parseInt(quantity);
+
+      let productName = "";
+      let pricePerItem = 0;
+
+      switch (productCode) {
+        case 1:
+          productName = "Apple";
+          pricePerItem = 30;
+          break;
+        case 2:
+          productName = "Banana";
+          pricePerItem = 10;
+          break;
+        case 3:
+          productName = "Mango";
+          pricePerItem = 50;
+          break;
+        default:
+          alert("Invalid product code. Skipping...");
+          continue; 
+      }
+
+      if (isNaN(quantity) || quantity <= 0) {
+        alert("Invalid quantity. Skipping...");
+        continue;
+      }
+
+      const total = pricePerItem * quantity;
+      const message = total > 100 ? "High purchase" : "Normal purchase";
+
+      const result = `
+        <p>
+          Purchase #${purchaseCount + 1}: ${productName} x ${quantity} = ₹${total}<br>
+          <strong>${message}</strong>
+        </p>
+      `;
+      output.innerHTML += result;
+
+      purchaseCount++;
+    }
+  </script>
+</body>
+</html>

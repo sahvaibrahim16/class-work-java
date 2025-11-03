@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Feedback Processor</title>
+</head>
+<body>
+
+  <h2>Feedback Processor</h2>
+  <button onclick="processFeedback()">Process Feedback</button>
+
+  <pre id="output"></pre>
+
+  <script>
+    function processFeedback() {
+      const output = document.getElementById("output");
+
+      // Original feedback string
+      var feedback = "   I loved the FOOD and the service!   ";
+
+      // 1. Remove extra spaces at beginning and end
+      var trimmed = feedback.trim();
+
+      // 2. Convert entire string to lowercase
+      var lowercased = trimmed.toLowerCase();
+
+      // 3. Replace the word "food" with "ambience"
+      var replaced = lowercased.replace("food", "ambience");
+
+      // 4. Find and print the position of the word "service"
+      var servicePosition = replaced.indexOf("service");
+
+      // 5. Convert the final string to an array of words
+      var wordsArray = replaced.split(" ");
+
+      // Output the results
+      output.textContent = `
+Original Feedback: "${feedback}"
+Trimmed: "${trimmed}"
+Lowercased: "${lowercased}"
+Replaced 'food' with 'ambience': "${replaced}"
+Position of "service": ${servicePosition}
+Array of Words: [${wordsArray.join(", ")}]
+      `;
+    }
+  </script>
+
+</body>
+</html>

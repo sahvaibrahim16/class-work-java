@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Birthday Tracker</title>
+</head>
+<body>
+  <h1>Birthday Tracker</h1>
+  <p id="birthday-details"></p>
+
+  <script>
+    
+    const friend = {
+      name: "John",
+      birthDate: "1999-07-05" 
+    };
+
+   
+    function getBirthdayDetails(friend) {
+      const birthDateObj = new Date(friend.birthDate);
+
+      
+      const year = birthDateObj.getFullYear();
+      const monthName = birthDateObj.toLocaleString("default", { month: "long" });
+      const day = birthDateObj.getDate();
+
+      
+      const today = new Date();
+      let age = today.getFullYear() - year;
+
+      
+      const hasBirthdayPassed =
+        today.getMonth() > birthDateObj.getMonth() ||
+        (today.getMonth() === birthDateObj.getMonth() && today.getDate() >= day);
+
+      if (!hasBirthdayPassed) {
+        age -= 1;
+      }
+
+   
+      const result = `${friend.name} was born on ${day} ${monthName}, ${year} and is ${age} years old.`;
+
+      
+      document.getElementById("birthday-details").textContent = result;
+    }
+
+   
+    getBirthdayDetails(friend);
+  </script>
+</body>
+</html>

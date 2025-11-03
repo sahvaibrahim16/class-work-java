@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Book System</title>
+</head>
+<body style="font-family: Arial; margin: 30px;">
+  <h2>📚 Book Information System</h2>
+  <div id="output"></div>
+
+  <script>
+    class Book {
+      constructor(title, author, price) {
+        this.title = title;
+        this.author = author;
+        this._price = price;
+      }
+
+      
+      getTitle() {
+        return this.title;
+      }
+
+     
+      getAuthor() {
+        return this.author;
+      }
+
+      
+      setPrice(newPrice) {
+        if (typeof newPrice === "number" && newPrice > 0) {
+          this._price = newPrice;
+          console.log(`Price updated to ₹${newPrice}`);
+        } else {
+          console.log(`Invalid price: "${newPrice}". Price not updated.`);
+        }
+      }
+
+      
+      getDetails() {
+        return `
+          <b>Title:</b> ${this.getTitle()}<br>
+          <b>Author:</b> ${this.getAuthor()}<br>
+          <b>Price:</b> ₹${this._price}
+        `;
+      }
+    }
+
+    
+    const book1 = new Book("The Alchemist", "Paulo Coelho", 499);
+
+   
+    book1.setPrice(-200);
+    book1.setPrice("Free");
+
+    
+    book1.setPrice(599);
+
+   
+    document.getElementById("output").innerHTML = book1.getDetails();
+  </script>
+</body>
+</html>

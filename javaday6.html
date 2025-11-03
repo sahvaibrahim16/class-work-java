@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Grocery Product List</title>
+</head>
+<body>
+  <h1>Grocery Product List</h1>
+
+  <h2>All Products:</h2>
+  <ul id="all-products"></ul>
+
+  <h2>Products with Price > 50:</h2>
+  <ul id="filtered-products"></ul>
+
+  <h2>Updated Product List (after adding Watermelon):</h2>
+  <ul id="updated-products"></ul>
+
+  <script>
+  
+    let productNames = ["Apple", "Banana", "Orange", "Pineapple"];
+    let productPrices = [50, 20, 60, 45];
+
+   
+    function formatProduct(name, price) {
+      return `Product: ${name} - Price: ${price}`;
+    }
+
+   
+    let allList = document.getElementById("all-products");
+    for (let i = 0; i < productNames.length; i++) {
+      let li = document.createElement("li");
+      li.textContent = formatProduct(productNames[i], productPrices[i]);
+      allList.appendChild(li);
+    }
+
+   
+    let filteredList = document.getElementById("filtered-products");
+    for (let i = 0; i < productNames.length; i++) {
+      if (productPrices[i] > 50) {
+        let li = document.createElement("li");
+        li.textContent = formatProduct(productNames[i], productPrices[i]);
+        filteredList.appendChild(li);
+      }
+    }
+
+    
+    productNames.push("Watermelon");
+    productPrices.push(80);
+
+ 
+    let updatedList = document.getElementById("updated-products");
+    for (let i = 0; i < productNames.length; i++) {
+      let li = document.createElement("li");
+      li.textContent = formatProduct(productNames[i], productPrices[i]);
+      updatedList.appendChild(li);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Statistics Widget</title>
+</head>
+<body>
+
+  <h2>Statistics Widget</h2>
+
+  <button onclick="showStatistics()">Generate Stats</button>
+
+  <pre id="output"></pre>
+
+  <script>
+    function showStatistics() {
+      const output = document.getElementById("output");
+
+      
+      const randomNumber = Math.floor(Math.random() * 100) + 1;
+
+      const userScoreStr = "75";
+
+     
+      const userScore = Number(userScoreStr);
+
+
+      const difference = Math.abs(randomNumber - userScore);
+
+     
+      const roundedSqrt = Math.round(Math.sqrt(userScore));
+
+      
+      const pi = Math.PI;
+
+      
+      const implicitConversion = "50" * 2;
+
+     
+      output.textContent = `
+Random Number (1-100): ${randomNumber}
+User Score (string): "${userScoreStr}"
+User Score (number): ${userScore}
+Absolute Difference: ${difference}
+Rounded Square Root of Score: ${roundedSqrt}
+Value of Pi (π): ${pi}
+Implicit Conversion ("50" * 2): ${implicitConversion}
+      `;
+    }
+  </script>
+
+</body>
+</html>

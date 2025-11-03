@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JSON Message Handler</title>
+</head>
+<body>
+  <h2>JSON Message Example</h2>
+
+  <script>
+    const jsonText = '{"name": "Sreya", "email": "sreya@example.com", "message": "Hello"}';
+
+    const showMessage = () => {
+      try {
+        const data = JSON.parse(jsonText);
+        console.log(`Message received from ${data.name}`);
+      } catch (error) {
+        console.log("Error: Invalid JSON data");
+      }
+    };
+
+    showMessage();
+  </script>
+</body>
+</html>

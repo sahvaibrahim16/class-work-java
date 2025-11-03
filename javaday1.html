@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <h2>Sales Earnings</h2>
+  <p id="first-total"></p>
+  <p id="second-total"></p>
+
+  <script>
+  
+    let tshirtQuantity = 5;
+    let tshirtPrice = 400;
+
+    let capQuantity = 3;
+    let capPrice = 150;
+
+   
+    let totalEarnings = (tshirtQuantity * tshirtPrice) + (capQuantity * capPrice);
+
+    document.getElementById("first-total").textContent = "first Total Earnings: ₹" + totalEarnings;
+
+  
+    tshirtPrice = 450;
+
+    
+    let secondTotalEarnings = (tshirtQuantity * tshirtPrice) + (capQuantity * capPrice);
+    document.getElementById("second-total").textContent = "second Total Earnings: ₹" + secondTotalEarnings;
+  </script>
+</body>
+</html>
